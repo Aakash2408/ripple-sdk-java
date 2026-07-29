@@ -18,10 +18,10 @@ public class PaymentsClient {
         this.apiKey = apiKey;
     }
 
-    public String createPayment(int amount, String currency, String customerId) throws Exception {
+    public String createPayment(int amount, String currency, String customerId, String idempotencyKey) throws Exception {
         String json = String.format(
             "{\"amount\": %d, \"currency\": \"%s\", \"customer_id\": \"%s\"}",
-            amount, currency, customerId
+            amount, currency, customerId, idempotencyKey
         );
 
         HttpRequest request = HttpRequest.newBuilder()
@@ -46,7 +46,7 @@ public class PaymentsClient {
         return response.body();
     }
 
-    public String createRefund(String paymentId, Integer amount) throws Exception {
+    public String createRefund(String paymentId, String idempotencyKey, Integer amount) throws Exception {
         String json;
         if (amount != null) {
             json = String.format("{\"payment_id\": \"%s\", \"amount\": %d}", paymentId, amount);
